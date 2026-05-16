@@ -88,9 +88,9 @@ dfs_recursive :: (g: *Graph, start: int) -> [..] int {
 }
 
 dfs_helper :: (g: *Graph, node: int, visited: *[..] bool, result: *[..] int) {
-    if (<<visited)[node] return;
+    if (visited.*)[node] return;
     
-    (<<visited)[node] = true;
+    (visited.*)[node] = true;
     array_add(result, node);
     
     for neighbor: g.adjacency[node] {
